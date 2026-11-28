@@ -1,5 +1,7 @@
 # Animator + Trace Walk
 
+Visit: https://aarusharya1.github.io/animator/ 
+
 An in-browser animator for program-generated drawings, written in
 [Gleam](https://gleam.run). You write a small `draw` function, and the app
 animates the lines it returns, live, as you type. On top of that sits
