@@ -1,0 +1,482 @@
+/* All styling for the Animator app. Its code only attaches class names. */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; }
+
+/* ── Layout: two columns ─────────────────────────────────────────────────── */
+
+.app {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  background: #1a1a2e;
+  color: #d4c5a0;
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+}
+
+/* Left column: the code editor. */
+.code-col {
+  width: 42%;
+  min-width: 320px;
+  max-width: 720px;
+  flex-shrink: 0;
+  display: flex;
+  border-right: 1px solid #3a3a5e;
+  background: #0f0f1e;
+}
+
+/* The code column stays in the DOM when collapsed, so CodeMirror keeps its
+   state; hiding it gives the right column the full width. */
+.app.code-hidden .code-col { display: none; }
+
+/* A small emoji button (the code pane's collapse toggle, and the playback
+   controls once they exist). */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #2a2a4a;
+  color: #d4c5a0;
+  border: 1px solid #4a4a8a;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  padding: 5px 8px;
+}
+.icon-btn:hover { background: #3a3a5e; }
+
+/* ── Code panel (left column) ───────────────────────────────────────────── */
+
+.code-panel {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #1a1a3e;
+  border-bottom: 1px solid #3a3a5e;
+}
+.code-title {
+  color: #e8d8b0;
+  font-family: 'Georgia', serif;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+/* Wrapper holding the editor. */
+.code-editor-wrap {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+}
+/* CodeMirror mount node: grows to fill the panel. */
+.code-editor {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+  background: #0d0d1a;
+}
+.code-editor .cm-editor { width: 100%; height: 100%; }
+
+/* Collapsible reference of the built-ins available to draw functions. */
+.reference {
+  margin: 8px 14px 0;
+  border: 1px solid #3a3a5e;
+  border-radius: 4px;
+  background: #0d0d1a;
+  overflow: hidden;
+}
+.reference-summary {
+  padding: 6px 12px;
+  cursor: pointer;
+  color: #b8a888;
+  font-family: monospace;
+  font-size: 12px;
+  user-select: none;
+}
+.reference-summary:hover { color: #e8d8b0; }
+.reference-body {
+  padding: 4px 12px 10px;
+  border-top: 1px solid #3a3a5e;
+}
+.reference-group { margin-top: 8px; }
+.reference-group-title {
+  color: #8a8aca;
+  font-family: monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+.reference-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding: 1px 0;
+}
+.reference-sig {
+  color: #89ddff;
+  font-family: monospace;
+  font-size: 12px;
+  white-space: pre;
+}
+.reference-desc { color: #6a7a8a; font-size: 11px; }
+
+/* ── Animation area (right column) ──────────────────────────────────────── */
+
+.canvas-area {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0a0a14;
+  flex-direction: column;
+}
+
+/* The bar of sliders across the top of the drawing pane. */
+.controls {
+  align-self: stretch;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  /* As tall as the code header beside it, so their borders line up. */
+  min-height: 47px;
+  padding: 6px 14px;
+  background: #1a1a3e;
+  border-bottom: 1px solid #3a3a5e;
+}
+/* The drawing menu, styled like the app's buttons. */
+.drawing-select {
+  max-width: 170px;
+  padding: 5px 8px;
+  background: #2a2a4a;
+  color: #e8d8b0;
+  border: 1px solid #4a4a8a;
+  border-radius: 4px;
+  font-family: 'Georgia', serif;
+  font-size: 14px;
+  cursor: pointer;
+}
+.drawing-select:hover { background: #3a3a5e; }
+.drawing-select option { background: #1a1a3e; color: #d4c5a0; }
+
+/* The play/pause and restart buttons. A fixed width, and the text form of
+   the symbols, keep the buttons the same size whichever icon shows. */
+.playback { display: flex; gap: 6px; }
+.playback-btn {
+  width: 32px;
+  font-variant-emoji: text;
+}
+
+/* Leave room for the reveal-code button while the code column is hidden. */
+.app.code-hidden .controls { padding-left: 56px; }
+.control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.control-label {
+  color: #e8d8b0;
+  font-family: 'Georgia', serif;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+.control-slider {
+  width: 110px;
+  accent-color: #d4c5a0;
+  cursor: pointer;
+}
+/* Fixed width, so the bar doesn't shift as the numbers change. */
+.control-value {
+  min-width: 4ch;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: #cfe3ff;
+}
+
+/* Below the controls: the space the canvas is fitted into. */
+.stage {
+  flex: 1;
+  align-self: stretch;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  container-type: size;
+}
+
+/* Button that reveals the code column again when it is hidden. */
+.reveal-code {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  z-index: 10;
+}
+
+/* A centred square that fits the (possibly non-square) animation area. Give your
+   <canvas> this class, so that drawings aren't stretched. */
+.canvas {
+  width: min(100cqw, 100cqh);
+  height: min(100cqw, 100cqh);
+}
+
+
+/* While the code has an error, the canvas keeps the last working drawing but
+   fades it, so it's clear it no longer matches the code. */
+.canvas { transition: opacity 0.2s; }
+.canvas.stale { opacity: 0.35; }
+
+/* The code's parse or evaluation error, across the bottom of the drawing pane. */
+.error-banner {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 10;
+  padding: 10px 14px;
+  border: 1px solid #a33a4a;
+  border-left: 4px solid #e05a6a;
+  border-radius: 4px;
+  background: rgba(58, 18, 28, 0.92);
+  color: #ffd6dc;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ── Trace Walk ─────────────────────────────────────────────────────────── */
+/* The memory-tracing game, in the animator's own dark navy and gold. */
+
+/* The drawing's canvas sits on top of the player's trail, so the revealed
+   drawing shows over the trail. */
+.canvas-stack {
+  position: relative;
+  width: min(100cqw, 100cqh);
+  height: min(100cqw, 100cqh);
+}
+.canvas-stack > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.canvas { transition: opacity 0.6s; }
+.canvas.hidden-target { opacity: 0; }
+.app.trace-mode .canvas { pointer-events: none; }
+/* The trail canvas takes the player's stroke: no scrolling or zooming on touch
+   screens while they drag. */
+.trace-canvas { touch-action: none; }
+.trace-canvas.tracing { cursor: crosshair; }
+
+/* During a round, a margin and a thin gold frame mark out the drawing. */
+.app.trace-mode .canvas-stack {
+  width: calc(min(100cqw, 100cqh) - 24px);
+  height: calc(min(100cqw, 100cqh) - 24px);
+  border: 1px solid #3a3a5e;
+  border-radius: 6px;
+  background: radial-gradient(circle at 50% 40%, #12122a, #0a0a14 70%);
+  box-shadow: inset 0 0 0 1px #0a0a14, 0 0 0 1px rgba(212, 197, 160, 0.08);
+}
+.app.trace-mode .canvas-stack.tracing-frame { border-color: #6a5acd; }
+
+/* Buttons in the controls bar, the banner, and the level menu, styled like
+   the animator's own. */
+.trace-buttons { display: flex; gap: 6px; margin-left: auto; }
+.trace-btn {
+  padding: 5px 12px;
+  border-radius: 4px;
+  border: 1px solid #4a4a8a;
+  background: #2a2a4a;
+  color: #e8d8b0;
+  font-family: 'Georgia', serif;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.trace-btn:hover:not(:disabled) { background: #3a3a5e; }
+.trace-btn.trace-play {
+  background: #d4c5a0;
+  border-color: #d4c5a0;
+  color: #12122a;
+  font-weight: bold;
+}
+.trace-btn.trace-play:hover:not(:disabled) { background: #e8d8b0; }
+.trace-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* Locked controls during a round. */
+.control-slider:disabled, .drawing-select:disabled, .icon-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* The headline banner over the drawing: the raven, what's going on, and
+   buttons. It is only shown during a round. */
+.trace-banner { display: none; }
+.trace-banner.active {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 84px;
+  padding: 10px 18px;
+  border-bottom: 1px solid #3a3a5e;
+  border-left: 3px solid #d4c5a0;
+  background: linear-gradient(90deg, #1a1a3e, #12122a 70%);
+  color: #d4c5a0;
+  animation: banner-in 0.3s ease-out;
+}
+@keyframes banner-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.banner-emblem { width: 76px; height: 64px; flex-shrink: 0; }
+.banner-emblem svg,
+.level-emblem svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 6px rgba(232, 192, 96, 0.18));
+}
+.banner-text { flex: 1; min-width: 0; }
+.banner-headline {
+  font-family: 'Georgia', serif;
+  font-size: 24px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #e8d8b0;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.banner-message { margin-top: 3px; font-size: 13px; color: #8a8aca; }
+.banner-buttons { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; max-width: 46%; }
+
+/* The level menu, over the drawing pane. */
+.level-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(5, 5, 12, 0.78);
+  backdrop-filter: blur(3px);
+}
+.level-menu {
+  width: min(760px, 100%);
+  max-height: 100%;
+  overflow: auto;
+  padding: 18px 20px 22px;
+  border-radius: 6px;
+  border: 1px solid #3a3a5e;
+  border-top: 3px solid #d4c5a0;
+  background: #12122a;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  color: #d4c5a0;
+  animation: banner-in 0.25s ease-out;
+}
+.level-header { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.level-emblem { width: 70px; height: 58px; flex-shrink: 0; }
+.level-heading { flex: 1; }
+.level-title {
+  font-family: 'Georgia', serif;
+  font-size: 24px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #e8d8b0;
+}
+.level-subtitle { margin-top: 2px; font-size: 13px; color: #8a8aca; }
+.level-close { align-self: flex-start; }
+.level-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+.level-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 10px 14px;
+  border-radius: 6px;
+  border: 1px solid #3a3a5e;
+  background: #1a1a2e;
+  color: #d4c5a0;
+  font-family: system-ui, sans-serif;
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+.level-card:hover {
+  border-color: #d4c5a0;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+.level-preview {
+  width: 100%;
+  aspect-ratio: 1;
+  margin-bottom: 8px;
+  border-radius: 4px;
+  background: #0a0a14;
+  border: 1px solid #2a2a4a;
+}
+.level-preview svg { width: 100%; height: 100%; display: block; }
+.level-difficulty {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+.difficulty-1 .level-difficulty { color: #7fb88a; }
+.difficulty-2 .level-difficulty { color: #d9b45a; }
+.difficulty-3 .level-difficulty { color: #e08a5a; }
+.difficulty-4 .level-difficulty { color: #e05a6a; }
+.level-name {
+  font-family: 'Georgia', serif;
+  font-size: 17px;
+  letter-spacing: 0.5px;
+  color: #e8d8b0;
+}
+.level-stars { color: #d4c5a0; font-size: 11px; letter-spacing: 4px; }
+.level-best {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 11px;
+  color: #6a7a8a;
+}
+
+/* Covers the code editor while it's locked during a round. */
+.code-col { position: relative; }
+.code-lock { display: none; }
+.code-lock.active {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  background: rgba(10, 10, 20, 0.8);
+  backdrop-filter: blur(3px);
+  color: #8a8aca;
+  font-family: 'Georgia', serif;
+  font-size: 15px;
+  letter-spacing: 1px;
+}
