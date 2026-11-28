@@ -1,12 +1,16 @@
 # Animator + Trace Walk
 
-Visit: https://aarusharya1.github.io/animator/ 
-
 An in-browser animator for program-generated drawings, written in
 [Gleam](https://gleam.run). You write a small `draw` function, and the app
 animates the lines it returns, live, as you type. On top of that sits
 **Trace Walk**, a memory game: watch a drawing animate, see it vanish, then
 trace it from memory in a single stroke and get a score out of 100.
+
+**▶ Play it live: [aarusharya1.github.io/animator](https://aarusharya1.github.io/animator/)**
+
+No install needed. Open the link, click **Choose a Level**, and start
+tracing. Or write your own drawing in the editor and press **Play Trace
+Walk**.
 
 Built as a project for UC Berkeley's CS 61A.
 
@@ -65,9 +69,10 @@ scores are saved for each drawing.
 The game uses the animator's dark navy and gold look, and a raven emblem
 whose eye changes with each phase of the round.
 
-## Getting started
+## Running it locally
 
-You'll need [Gleam](https://gleam.run/getting-started/installing/) 1.14 or
+The [live version](https://aarusharya1.github.io/animator/) is the easiest way
+to try the app. To run or change it yourself, you'll need [Gleam](https://gleam.run/getting-started/installing/) 1.14 or
 later and [Node.js](https://nodejs.org).
 
 ```sh
@@ -79,6 +84,14 @@ gleam test         # run the tests
 
 The editor loads CodeMirror from a CDN, so it needs a network connection the
 first time it opens.
+
+### Deploying to GitHub Pages
+
+The live site is a static build hosted on GitHub Pages. To publish your own
+copy, run `gleam dev publish` and serve the files it puts in `public/` from
+your repository's Pages site. For example, push them to the branch or folder
+that Pages is set to deploy from. Your drawings and best scores are kept in
+each visitor's own browser, so the site needs no server.
 
 ## Writing a drawing
 
